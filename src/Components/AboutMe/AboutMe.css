@@ -1,0 +1,103 @@
+.aboutme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: 2%;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+/* Name */
+h1 {
+  font-size: clamp(22px, 3vw, 48px);
+  font-weight: 700;
+  color: white;
+  margin-bottom: 20px;
+
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeDown 1s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+/* About paragraph container */
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* About paragraph */
+.about {
+  font-size: clamp(15px, 1.6vw, 20px);
+  color: #ade7ef;
+  line-height: 1.6;
+
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1.2s ease-out forwards;
+  animation-delay: 0.6s;
+}
+.cv {
+    margin-top: 10px;
+  padding: 12px 25px;
+  border-radius: 50px;
+  background: linear-gradient(267deg, #DA7C25 0.36%, #8923E1 102.65%);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+
+   opacity: 0;                 /* start invisible */
+  transform: translateY(30px); /* start below */
+  animation: fadeUp 1s ease-out forwards; /* animation */
+  animation-delay: 0.3s;      /* start after 0.3s */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.social-links {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.social-icon {
+  color: #fff; /* Change this to match your theme */
+  transition: transform 0.3s, color 0.3s;
+}
+
+.social-icon:hover {
+  color: #0077b5; /* LinkedIn blue as hover */
+  transform: scale(1.2);
+}
+
+
+.cv:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+/* Keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .name { font-size: 28px; }
+  .about { font-size: 15px; line-height: 1.5; }
+  .about-container { max-width: 95%; padding: 0 10px; }
+  .cv{padding: 10px 20px;font-size: 14px;}
+}

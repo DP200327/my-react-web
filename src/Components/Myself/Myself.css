@@ -1,0 +1,145 @@
+.myself {
+    position: relative; /* for ::before overlay */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    min-height: calc(100vh - 70px); /* full screen minus navbar height */
+    padding: 2%;
+    margin-top:0; /* space for navbar */
+
+    background: url('../../assets/back.jpg') no-repeat top center;
+    background-size: cover; /* keeps proportions */
+    background-attachment: fixed; /* optional parallax effect */
+    overflow: hidden;
+}
+
+.myself * {
+    z-index: 1;
+}
+
+.myself::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55); /* slightly darker overlay for better readability */
+    z-index: 0;
+}
+
+/* Profile image */
+.myself-image {
+    margin-top: 50px;
+    width: 200px;
+    height: 200px;
+    max-width: 40vw;
+    max-height: 40vw;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #8923e1;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.7);
+    z-index: 1;
+
+    /* Animation */
+    opacity: 0;
+    transform: translateY(-30px);
+    animation: fadeDown 1s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+.myself-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center; /* ✅ centers face instead of cropping weird */
+}
+
+/* Name */
+.name {
+    margin-top: 20px;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    color: white;
+    text-align: center;
+    z-index: 1;
+
+    /* Animation */
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeDown 1s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+/* About paragraph */
+.about {
+    font-size: clamp(15px, 1.6vw, 20px);
+    color: #ade7ef;
+    text-shadow: 0px 0px 8px rgba(0, 0, 0, 0.7); 
+    margin-top: 15px;
+    max-width: 800px; /* ✅ limit width for readability */
+    text-align: center;
+    line-height: 1.7;
+    font-size: 30px; /* 1rem */
+    line-height: 1.6;
+    text-align: center;
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+
+    /* 🎬 animation */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1.2s ease-out forwards;
+    animation-delay: 0.9s;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes fadeDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 Mobile adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .myself {
+    min-height: calc(100vh - 60px); /* adjust for smaller navbar */
+    margin-top: 60px;
+    padding: 10px;
+    background-attachment: scroll; /* ✅ fixes broken parallax on mobile */
+    background-position: center top; /* keep subject visible */
+  }
+
+  .myself-image {
+    width: 40vw;
+    height: 40vw;
+    border-width: 3px;
+  }
+
+  .name {
+    font-size: 20px;
+    margin-top: 15px;
+  }
+
+  .about {
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 95%; /* prevent overflow */
+    padding: 0 10px;
+  }
+}

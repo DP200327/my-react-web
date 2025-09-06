@@ -1,0 +1,310 @@
+/* --------------------------
+   Container & Background Video
+--------------------------- */
+.skills-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #000; /* fallback */
+}
+
+.skills-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.skills-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* dark overlay */
+  z-index: -1;
+}
+
+/* --------------------------
+   Content & Titles
+--------------------------- */
+.skills-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px 60px;
+  box-sizing: border-box;
+}
+
+.skills-title {
+  font-size: 2.5rem;
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+  font-family: "Poppins", sans-serif;
+}
+
+.skills-category {
+  margin-bottom: 50px;
+}
+
+.skills-category h2 {
+  font-size: clamp(20px, 3vw, 28px);
+  margin-bottom: 20px;
+  color: #ffd700;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --------------------------
+   Technical Skills Grid (Horizontal Scroll)
+--------------------------- */
+.skills-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  justify-content: center; /* center items */
+  width: 100%;
+  max-width: 100%;
+}
+
+.skills-grid::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Skill Boxes - shared styles */
+.skill-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s ease, background 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #fff;
+  text-align: center;
+  animation: fadeUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Background images for each skill box */
+.skill-box-1 {
+  background-image: url('../../assets/jas.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+.skill-box-2 {
+  background-image: url('../../assets/java.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+.skill-box-3 {
+  background-image: url('../../assets/py.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+.skill-box-4 {
+  background-image: url('../../assets/React-icon.svg.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+.skill-box-5 {
+  background-image: url('../../assets/Node.js_logo.svg.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+.skill-box-6 {
+  background-image: url('../../assets/images.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+/* Hover effect */
+.skill-box:hover {
+  transform: scale(1.1);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Show skill name on hover */
+.skill-box span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 5px 10px;
+  border-radius: 8px;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.skill-box:hover span {
+  opacity: 1;
+}
+
+/* --------------------------
+   Soft Skills Grid (2x2 Grid)
+--------------------------- */
+.soft-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+/* Soft Skill Boxes */
+.soft-skill-box {
+  width: 100%;
+  min-height: 200px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-size: cover;
+  background-position: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Background images */
+.soft-skill-box-1 { background-image: url('../../assets/team.jpg'); }
+.soft-skill-box-2 { background-image: url('../../assets/creative.jpg'); }
+.soft-skill-box-3 { background-image: url('../../assets/leader.jpg'); }
+.soft-skill-box-4 { background-image: url('../../assets/time.jpg'); }
+
+/* Hover effect */
+.soft-skill-box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Overlay for text visibility */
+.soft-skill-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 0;
+}
+
+.soft-skill-box span {
+  position: relative;
+  z-index: 1;
+  font-size: large;
+}
+
+/* --------------------------
+   Animations
+--------------------------- */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sequential animation delays for skill boxes */
+.skill-box-1 { animation-delay: 0.2s; }
+.skill-box-2 { animation-delay: 0.4s; }
+.skill-box-3 { animation-delay: 0.6s; }
+.skill-box-4 { animation-delay: 0.8s; }
+.skill-box-5 { animation-delay: 1s; }
+.skill-box-6 { animation-delay: 1.2s; }
+
+/* --------------------------
+   Responsive Styles
+--------------------------- */
+@media (max-width: 1024px) {
+  .skills-content {
+    max-width: 90%;
+  }
+  .skill-box {
+    width: 130px;
+    height: 130px;
+  }
+  .soft-skills-grid {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-grid {
+    gap: 15px;
+    justify-content: flex-start;
+  }
+  .skill-box {
+    width: 110px;
+    height: 110px;
+    font-size: 14px;
+  }
+  .soft-skills-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .soft-skill-box {
+    min-height: 150px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    gap: 10px;
+  }
+  .skill-box {
+    width: 90px;
+    height: 90px;
+    font-size: 12px;
+  }
+  .soft-skills-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .soft-skill-box {
+    min-height: 120px;
+    font-size: 12px;
+  }
+}

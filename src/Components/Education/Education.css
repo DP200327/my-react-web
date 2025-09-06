@@ -1,0 +1,167 @@
+/* --------------------------
+   Education Section
+--------------------------- */
+.education-section {
+  background: #f4f7fb;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.education-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  text-transform: capitalize;
+}
+
+.education-description {
+  font-size: 18px;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+  font-family: "Poppins", sans-serif;
+}
+
+.education-header {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(90deg, #ff9800, #9c27b0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --------------------------
+   Education Cards Row
+--------------------------- */
+.education {
+  display: flex;
+  flex-direction: row;       /* horizontal layout */
+  justify-content: center;   /* center horizontally */
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;           /* wrap cards to next line if needed */
+  padding-bottom: 20px;
+  width: 100%;
+  max-width: 1200px;         /* optional max width for container */
+  margin: 0 auto;            /* center container */
+}
+
+/* Optional: hide scrollbar but keep scrollable */
+.education::-webkit-scrollbar {
+  height: 8px;
+}
+.education::-webkit-scrollbar-thumb {
+  background: #9c27b0;
+  border-radius: 4px;
+}
+.education::-webkit-scrollbar-track {
+  background: #f4f7fb;
+}
+
+/* --------------------------
+   Individual Cards
+--------------------------- */
+.edu-card {
+  flex: 1 1 300px;           /* grow, shrink, basis 300px */
+  max-width: 400px;
+  min-width: 280px;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  padding: 30px 20px;
+  text-align: left;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Delay each card slightly for stagger effect */
+.edu-card:nth-child(1) { animation-delay: 0.1s; }
+.edu-card:nth-child(2) { animation-delay: 0.2s; }
+.edu-card:nth-child(3) { animation-delay: 0.3s; }
+.edu-card:nth-child(4) { animation-delay: 0.4s; }
+
+.edu-card:hover {
+  transform: translateY(-10px);
+  border-color: #9c27b0;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+}
+
+/* --------------------------
+   Card Logo
+--------------------------- */
+.edu-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.edu-card h2 {
+  font-size: 22px;
+  margin-top: 130px; /* clears space for logo */
+  margin-bottom: 15px;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+.edu-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "Poppins", sans-serif;
+  color: #555;
+}
+
+/* --------------------------
+   Fade-in Animation
+--------------------------- */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------
+   Responsive
+--------------------------- */
+@media (max-width: 1024px) {
+  .edu-card {
+    flex: 1 1 45%;           /* two cards per row approx */
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .education {
+    gap: 20px;
+    justify-content: center;
+  }
+  .edu-card {
+    flex: 1 1 90%;           /* single card per row */
+    min-width: 250px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .education {
+    flex-direction: column;  /* stack vertically on very small screens */
+    align-items: center;
+  }
+  .edu-card {
+    width: 90%;
+    max-width: none;
+  }
+}
